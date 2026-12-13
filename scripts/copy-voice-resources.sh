@@ -13,7 +13,7 @@ else
     status=$?
     if [[ $status -ne 1 ]]; then exit "$status"; fi
     /bin/rm -rf -- "$packaged_app"
-    echo 'note: PacketLogger not found; building Rimo without Bluetooth voice capture.'
+    echo 'note: PacketLogger not bundled; voice capture requires /Applications/PacketLogger.app.'
 fi
 /bin/rm -f "$resource_dir/capture-voice.sh"
 /bin/cp "$SRCROOT/Rimo/Resources/Opus-LICENSE.txt" "$resource_dir/Opus-LICENSE.txt"

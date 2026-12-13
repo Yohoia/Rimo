@@ -13,15 +13,22 @@ struct VoiceKeyStatus: View {
             if helper.installation == .installed, !busy {
                 SettingsControl(title: "已就绪", symbol: "checkmark")
                     .accessibilityLabel("遥控器麦克风，语音组件已就绪")
+            } else if unavailable, let url = URL(string: "https://developer.apple.com/bluetooth/") {
+                Link(destination: url) {
+                    SettingsControl(title: "获取工具", symbol: "arrow.up.right")
+                }
             } else {
                 Button(action: install) {
                     SettingsControl(title: statusTitle, symbol: "arrow.down", isLoading: busy)
                 }
-                .disabled(busy || unavailable)
+                .disabled(busy)
                 .accessibilityLabel("遥控器麦克风，\(statusTitle)，\(helper.installation == .outdated ? "更新" : "安装")语音组件")
             }
         }
         .onAppear { helper.refreshStatus() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            if unavailable { helper.refreshStatus() }
+        }
     }
 
     private var busy: Bool { working || helper.deploying }

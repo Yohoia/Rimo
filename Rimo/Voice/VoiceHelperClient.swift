@@ -44,7 +44,7 @@ final class VoiceHelperClient: ObservableObject {
 
     func refreshStatus() {
         guard let bundled = Self.bundledDeploymentID else {
-            installation = .unavailable("此构建未包含语音组件（缺少 PacketLogger）。")
+            installation = .unavailable("请从 Apple 的 Additional Tools for Xcode 中将 PacketLogger.app 拖入「应用程序」，再返回此处。")
             return
         }
         let read = { (name: String) in
@@ -270,7 +270,9 @@ final class VoiceHelperClient: ObservableObject {
 
     /// The deployment ID changes whenever any bundled voice component changes.
     private static var bundledDeploymentID: String? {
-        guard Bundle.main.url(forResource: "PacketLogger", withExtension: "app") != nil,
+        let logger = Bundle.main.url(forResource: "PacketLogger", withExtension: "app")
+            ?? URL(fileURLWithPath: "/Applications/PacketLogger.app")
+        guard FileManager.default.isExecutableFile(atPath: logger.appendingPathComponent("Contents/Resources/packetlogger").path),
               let url = Bundle.main.url(forResource: "voice-deployment-id", withExtension: nil),
               let value = try? String(contentsOf: url, encoding: .utf8) else { return nil }
         return value.trimmingCharacters(in: .whitespacesAndNewlines)

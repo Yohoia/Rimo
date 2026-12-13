@@ -1,6 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
+# Public builds use the copy installed by the user.
+if [[ ${CONFIGURATION:-} == Release && -z ${RIMO_PACKETLOGGER_APP:-} ]]; then exit 1; fi
+
 project_dir=$(cd -- "$(dirname -- "$0")/.." && pwd)
 if [[ -n ${RIMO_PACKETLOGGER_APP:-} ]]; then
     if [[ ! -x "$RIMO_PACKETLOGGER_APP/Contents/Resources/packetlogger" ]]; then

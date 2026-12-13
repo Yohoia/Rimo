@@ -51,7 +51,10 @@ if ! verification=$(/usr/bin/codesign --verify "$app" 2>&1); then
 fi
 signature=$(/usr/bin/codesign -dv "$app" 2>&1)
 [[ $(/usr/bin/sed -n 's/^Identifier=//p' <<<"$signature") == cn.yohoia.rimo ]] || fail '只能安装 Rimo 自带的语音组件。' 65
-[[ -d "$resources/PacketLogger.app" ]] || fail '此 Rimo 构建没有包含 PacketLogger，无法启用语音。' 65
+logger="$resources/PacketLogger.app"
+if [[ ! -d "$logger" ]]; then logger=/Applications/PacketLogger.app; fi
+[[ ! -L "$logger" && -x "$logger/Contents/Resources/packetlogger" ]] || fail '请先将 PacketLogger.app 安装到「应用程序」。' 65
+/usr/bin/codesign --verify --deep -R='anchor apple and identifier "com.apple.PacketLogger"' "$logger" || fail '请安装 Apple 原版 PacketLogger。' 65
 
 # Bind the service to this team, or to this exact build for ad-hoc signatures.
 team=$(/usr/bin/sed -n 's/^TeamIdentifier=//p' <<<"$signature")
@@ -73,7 +76,7 @@ copy "$contents/Library/HelperTools/RimoVoiceHelper" RimoVoiceHelper
 copy "$resources/voice-environment" voice-environment
 copy "$resources/install-microphone.sh" install-microphone.sh
 copy "$resources/RimoMicrophone.driver" RimoMicrophone.driver
-copy "$resources/PacketLogger.app" PacketLogger.app
+copy "$logger" PacketLogger.app
 copy "$resources/voice-deployment-id" deployment-id
 printf '%s' "$requirement" >"$staging/client-requirement"
 /usr/sbin/chown -R root:wheel "$staging"

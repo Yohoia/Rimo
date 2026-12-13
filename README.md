@@ -56,7 +56,13 @@ Rimo 将 Apple TV Siri Remote (A2540) 转变为强大的 Mac 输入设备。为�
 
 ## 快速开始
 
-### 前提条件
+### 安装发布版
+
+从 [GitHub Releases](https://github.com/Yohoia/Rimo/releases/latest) 下载 Apple Silicon 版 DMG，将 Rimo 拖入「应用程序」。v0.1.1 使用临时签名，未经 Apple 公证。
+
+仅遥控器语音需要额外安装 Apple PacketLogger。在 macOS 14 或更新系统上，从 [Apple 开发者网站](https://developer.apple.com/bluetooth/) 获取兼容的 Additional Tools for Xcode，将 PacketLogger.app 放在 `/Applications/PacketLogger.app`，回到 Rimo 的「遥控器麦克风」设置完成授权。Release 构建默认不打包该工具。
+
+### 从源码构建的前提条件
 
 - macOS 13.0 或更新版本
 - Xcode 26 或更新版本（支持 Swift 6）
