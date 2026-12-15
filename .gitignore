@@ -16,8 +16,7 @@ xcuserdata/
 /reference/
 /icon-exports/
 /.impeccable/
-/docs/architecture/
-/docs/development-plan.md
+/docs/
 
 # Python and diagnostics
 __pycache__/
